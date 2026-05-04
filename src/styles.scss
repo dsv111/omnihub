@@ -1,0 +1,206 @@
+/* =============================================
+   Nani's Omni-Hub — Global Styles
+   Design System: Cinematic Precision
+   ============================================= */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  /* Surfaces */
+  --surface: #fcf9f8;
+  --surface-dim: #dcd9d9;
+  --surface-bright: #fcf9f8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3f2;
+  --surface-container: #f0edec;
+  --surface-container-high: #ebe7e7;
+  --surface-container-highest: #e5e2e1;
+  --surface-variant: #e5e2e1;
+  --background: #fcf9f8;
+
+  /* On-Surface */
+  --on-surface: #1c1b1b;
+  --on-surface-variant: #43474f;
+  --on-background: #1c1b1b;
+  --inverse-surface: #313030;
+  --inverse-on-surface: #f3f0ef;
+
+  /* Primary */
+  --primary: #001e40;
+  --on-primary: #ffffff;
+  --primary-container: #003366;
+  --on-primary-container: #799dd6;
+  --inverse-primary: #a7c8ff;
+  --primary-fixed: #d5e3ff;
+  --primary-fixed-dim: #a7c8ff;
+  --on-primary-fixed: #001b3c;
+  --on-primary-fixed-variant: #1f477b;
+  --surface-tint: #3a5f94;
+
+  /* Secondary */
+  --secondary: #466270;
+  --on-secondary: #ffffff;
+  --secondary-container: #c6e4f4;
+  --on-secondary-container: #4a6774;
+  --secondary-fixed: #c9e7f7;
+  --secondary-fixed-dim: #adcbda;
+  --on-secondary-fixed: #001f2a;
+  --on-secondary-fixed-variant: #2e4b57;
+
+  /* Tertiary / Accent Red */
+  --tertiary: #450008;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #6d0013;
+  --on-tertiary-container: #ff6b6e;
+  --tertiary-fixed: #ffdad8;
+  --tertiary-fixed-dim: #ffb3b1;
+  --on-tertiary-fixed: #410007;
+  --on-tertiary-fixed-variant: #92001d;
+
+  /* Error */
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  /* Outline */
+  --outline: #737780;
+  --outline-variant: #c3c6d1;
+
+  /* Elevation Shadows */
+  --shadow-card: 0px 1px 3px rgba(0, 51, 102, 0.08), 0px 2px 8px rgba(0, 51, 102, 0.04);
+  --shadow-elevated: 0px 10px 25px rgba(0, 51, 102, 0.08);
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-gutter: 24px;
+  --spacing-margin: 32px;
+  --container-max: 1440px;
+
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--on-background);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Typography Utilities ---------- */
+.font-manrope { font-family: 'Manrope', sans-serif; }
+.font-inter { font-family: 'Inter', sans-serif; }
+
+.headline-xl {
+  font-family: 'Manrope', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.headline-lg {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.headline-md {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.body-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.body-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.label-bold {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+}
+
+.label-sm {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+/* ---------- Material Symbols ---------- */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-container-low); }
+::-webkit-scrollbar-thumb { background: var(--outline-variant); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--outline); }
+
+/* ---------- Card Base ---------- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #E0E4E8;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.65; }
+}
+
+.animate-in {
+  animation: fadeSlideUp 0.4s ease both;
+}
+
+/* ---------- Focus Visible ---------- */
+:focus-visible {
+  outline: 2px solid var(--primary-container);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}

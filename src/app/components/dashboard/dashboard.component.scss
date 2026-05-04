@@ -1,0 +1,30 @@
+.dashboard {
+  padding: 24px;
+  max-width: var(--container-max);
+
+  @media (max-width: 640px) {
+    padding: 16px;
+  }
+
+  /* Right margin so floating timeline doesn't overlap on XL */
+  @media (min-width: 1280px) {
+    padding-right: 320px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Column span helpers */
+.grid-col-12 { grid-column: span 12; }
+
+.grid-col-7 { grid-column: span 12; }
+.grid-col-5 { grid-column: span 12; }
+
+@media (min-width: 768px) {
+  .grid-col-7 { grid-column: span 7; }
+  .grid-col-5 { grid-column: span 5; }
+}

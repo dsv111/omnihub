@@ -1,0 +1,57 @@
+<section class="creative-corner glass-card" [class.archived]="archived">
+  <!-- Background texture overlay -->
+  <div class="cc__bg-texture" aria-hidden="true"></div>
+
+  <div class="cc__content">
+    <div class="cc__header">
+      <div class="cc__icon-wrap">
+        <span class="material-symbols-outlined">movie_filter</span>
+      </div>
+      <h2 class="cc__title font-manrope">Creative Corner</h2>
+      <div class="cc__status-chip label-bold" *ngIf="!archived">In Progress</div>
+      <div class="cc__status-chip cc__status-chip--archived label-bold" *ngIf="archived">Archived</div>
+    </div>
+
+    <div class="cc__body" *ngIf="!archived">
+      <p class="cc__focus-label label-bold">SCRIPT IDEA: CURRENT FOCUS</p>
+      <h3 class="cc__script-title headline-lg">{{ scriptTitle }}</h3>
+
+      <div class="cc__logline" [class.expanded]="expanded">
+        <span class="material-symbols-outlined quote-icon">format_quote</span>
+        <p class="cc__logline-text body-md">{{ scriptLogline }}</p>
+      </div>
+
+      <div class="cc__expand-section" *ngIf="expanded">
+        <div class="cc__divider"></div>
+        <p class="cc__section-label label-bold">GENRE TAGS</p>
+        <div class="cc__tags">
+          <span class="tag">Sci-Fi</span>
+          <span class="tag">Drama</span>
+          <span class="tag">Neurodivergence</span>
+          <span class="tag">Time</span>
+        </div>
+        <p class="cc__section-label label-bold" style="margin-top: 12px">STATUS</p>
+        <p class="body-md" style="color: var(--on-surface-variant)">
+          Concept phase — logline drafted, structure pending.
+        </p>
+      </div>
+    </div>
+
+    <div class="cc__archived-msg" *ngIf="archived">
+      <span class="material-symbols-outlined archive-icon">inventory_2</span>
+      <p class="body-md">This concept has been archived.</p>
+    </div>
+
+    <div class="cc__actions">
+      <button class="btn-primary-solid label-bold" (click)="onExpand()" *ngIf="!archived">
+        {{ expanded ? 'Collapse' : 'Expand Concept' }}
+      </button>
+      <button class="btn-secondary-outline label-bold" (click)="onArchive()" *ngIf="!archived">
+        Archive
+      </button>
+      <button class="btn-secondary-outline label-bold" (click)="onRestore()" *ngIf="archived">
+        Restore
+      </button>
+    </div>
+  </div>
+</section>

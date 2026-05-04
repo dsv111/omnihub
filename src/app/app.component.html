@@ -1,0 +1,22 @@
+<div class="app-shell">
+  <!-- Header -->
+  <app-header (menuClick)="toggleSidebar()"></app-header>
+
+  <!-- Sidebar -->
+  <app-sidebar [isOpen]="sidebarOpen" (close)="closeSidebar()"></app-sidebar>
+
+  <!-- Overlay for mobile sidebar -->
+  <div
+    class="sidebar-overlay"
+    [class.visible]="sidebarOpen"
+    (click)="closeSidebar()"
+  ></div>
+
+  <!-- Main Content -->
+  <main class="main-content" [class.sidebar-pushed]="sidebarOpen">
+    <app-dashboard></app-dashboard>
+  </main>
+
+  <!-- Activity Timeline (floating) -->
+  <app-activity-timeline></app-activity-timeline>
+</div>

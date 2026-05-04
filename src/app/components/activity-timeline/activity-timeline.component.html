@@ -1,0 +1,25 @@
+<aside class="activity-timeline glass-card">
+  <h3 class="at__heading label-bold">Activity Timeline</h3>
+
+  <div class="at__list">
+    <div
+      class="at__event"
+      *ngFor="let event of events; let last = last"
+      [ngClass]="'at__event--' + event.status"
+    >
+      <!-- Connector line -->
+      <div class="at__line" *ngIf="!last"></div>
+
+      <!-- Node -->
+      <div class="at__node" [ngClass]="'at__node--' + event.status">
+        <span class="material-symbols-outlined node-icon">{{ event.icon }}</span>
+      </div>
+
+      <!-- Content -->
+      <div class="at__content">
+        <p class="at__time label-bold">{{ event.time }}</p>
+        <p class="at__title body-md">{{ event.title }}</p>
+      </div>
+    </div>
+  </div>
+</aside>

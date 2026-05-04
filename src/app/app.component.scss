@@ -1,0 +1,39 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 30, 64, 0.4);
+  z-index: 39;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  &.visible {
+    opacity: 1;
+  }
+
+  @media (max-width: 767px) {
+    display: block;
+    pointer-events: none;
+
+    &.visible {
+      pointer-events: auto;
+    }
+  }
+}
+
+.main-content {
+  margin-top: 64px; /* header height */
+  min-height: calc(100vh - 64px);
+  transition: margin-left 0.25s ease;
+
+  @media (min-width: 768px) {
+    margin-left: 256px; /* sidebar width */
+  }
+}

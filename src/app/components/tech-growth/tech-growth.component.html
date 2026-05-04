@@ -1,0 +1,45 @@
+<section class="tech-growth glass-card">
+  <div class="tg__header">
+    <div class="tg__icon-wrap">
+      <span class="material-symbols-outlined">code</span>
+    </div>
+    <div>
+      <h2 class="tg__title font-manrope">Tech Growth</h2>
+      <p class="tg__track label-sm">{{ track }}</p>
+    </div>
+  </div>
+
+  <div class="tg__topic">
+    <p class="topic-label label-bold">TOPIC OF THE DAY</p>
+    <p class="topic-value headline-md">{{ topicOfDay }}</p>
+  </div>
+
+  <div class="tg__questions" *ngIf="!submitted">
+    <div class="question-block" *ngFor="let q of questions; let i = index">
+      <label class="question-text body-md" [for]="'q' + q.id">
+        {{ i + 1 }}. {{ q.text }}
+      </label>
+      <textarea
+        [id]="'q' + q.id"
+        class="answer-input body-md"
+        [(ngModel)]="q.answer"
+        placeholder="Type your answer..."
+        rows="2"
+      ></textarea>
+    </div>
+
+    <button class="btn-primary label-bold" (click)="onSubmit()">
+      Submit Answers
+    </button>
+  </div>
+
+  <div class="tg__success" *ngIf="submitted">
+    <div class="success-icon">
+      <span class="material-symbols-outlined">check_circle</span>
+    </div>
+    <p class="success-text body-md">Great work! Answers submitted.</p>
+    <button class="btn-ghost-dark label-bold" (click)="resetForm()">
+      Try Again
+    </button>
+  </div>
+</section>

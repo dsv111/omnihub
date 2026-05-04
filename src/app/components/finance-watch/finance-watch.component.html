@@ -1,0 +1,54 @@
+<section class="finance-watch glass-card">
+  <div class="fw__header">
+    <div class="fw__title-group">
+      <div class="fw__icon-wrap">
+        <span class="material-symbols-outlined">trending_up</span>
+      </div>
+      <div>
+        <h2 class="fw__title font-manrope">Finance Watch</h2>
+        <p class="fw__subtitle label-sm">Real-time Portfolio Integration</p>
+      </div>
+    </div>
+
+    <div class="fw__indices">
+      <div
+        class="index-chip"
+        *ngFor="let idx of indices"
+        [class.index-chip--up]="idx.positive"
+        [class.index-chip--down]="!idx.positive"
+      >
+        <p class="index-name label-bold">{{ idx.name }}</p>
+        <p class="index-value body-md">{{ idx.value }}</p>
+        <p class="index-change label-bold" [class.positive]="idx.positive" [class.negative]="!idx.positive">
+          {{ idx.change }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fw__body">
+    <!-- Portfolio Balances -->
+    <div class="fw__portfolios">
+      <div class="portfolio-item" *ngFor="let p of portfolios">
+        <div class="portfolio-item__info">
+          <p class="portfolio-label label-bold">{{ p.label }}</p>
+          <p class="portfolio-value headline-md">{{ p.balance }}</p>
+        </div>
+        <span class="material-symbols-outlined portfolio-icon">{{ p.icon }}</span>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="fw__chart">
+      <p class="chart-label label-bold">Weekly Market Trend</p>
+      <div class="chart-bars">
+        <div
+          class="chart-bar"
+          *ngFor="let bar of chartBars"
+          [class.highlight]="bar.highlight"
+          [style.height.%]="bar.height"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

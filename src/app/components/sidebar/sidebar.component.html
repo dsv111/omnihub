@@ -1,0 +1,32 @@
+<aside class="sidebar" [class.open]="isOpen">
+  <!-- Logo area (desktop) -->
+  <div class="sidebar__brand font-manrope">
+    <span class="material-symbols-outlined brand-icon">hub</span>
+    <span class="brand-label">Omni-Hub</span>
+  </div>
+
+  <nav class="sidebar__nav">
+    <a
+      *ngFor="let item of navItems"
+      href="#"
+      class="nav-item font-manrope"
+      [class.active]="item.active"
+      (click)="setActive(item); onClose()"
+    >
+      <span class="material-symbols-outlined nav-icon">{{ item.icon }}</span>
+      <span class="nav-label">{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="user-chip">
+      <div class="user-chip__avatar">
+        <span class="material-symbols-outlined">person</span>
+      </div>
+      <div class="user-chip__info">
+        <p class="user-name font-manrope">Srinivas N.</p>
+        <p class="user-role">Pro Member</p>
+      </div>
+    </div>
+  </div>
+</aside>

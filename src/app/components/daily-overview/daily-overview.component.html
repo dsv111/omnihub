@@ -1,0 +1,31 @@
+<section class="daily-overview glass-card">
+  <div class="overview__header">
+    <div class="overview__date-block">
+      <p class="date-text label-bold">{{ todayDate }}</p>
+      <p class="overview-label label-sm">Daily Overview</p>
+    </div>
+    <div class="action-badge">
+      <span class="material-symbols-outlined badge-icon">notification_important</span>
+      <span class="badge-text label-bold">Action Required</span>
+    </div>
+  </div>
+
+  <div class="overview__alerts">
+    <div
+      *ngFor="let alert of alerts"
+      class="alert-item"
+      [ngClass]="'alert-item--' + alert.status"
+    >
+      <div class="alert-item__icon-wrap">
+        <span class="material-symbols-outlined alert-icon">{{ alert.icon }}</span>
+      </div>
+      <div class="alert-item__content">
+        <p class="alert-title body-md">{{ alert.title }}</p>
+        <p class="alert-badge label-bold" [ngClass]="'badge--' + alert.status">
+          {{ alert.badge }}
+        </p>
+        <p class="alert-subtitle label-sm">{{ alert.subtitle }}</p>
+      </div>
+    </div>
+  </div>
+</section>

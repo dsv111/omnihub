@@ -1,0 +1,124 @@
+.daily-overview {
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+.overview__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 180px;
+
+  @media (min-width: 640px) {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+.date-text {
+  color: var(--on-surface-variant);
+  letter-spacing: 0.06em;
+}
+
+.overview-label {
+  color: var(--outline);
+  margin-top: 2px;
+}
+
+.action-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--error-container);
+  color: var(--on-error-container);
+  padding: 6px 12px;
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  .badge-icon { font-size: 16px; }
+  .badge-text { font-size: 12px; font-weight: 600; }
+}
+
+/* Alerts Row */
+.overview__alerts {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  border-left: 3px solid var(--outline-variant);
+  flex: 1 1 200px;
+  min-width: 160px;
+  transition: border-color 0.2s, background 0.2s;
+
+  &--action {
+    border-left-color: var(--error);
+  }
+
+  &--warning {
+    border-left-color: #e6a817;
+  }
+
+  &--info {
+    border-left-color: var(--secondary);
+  }
+
+  &__icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--surface-container-high);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.alert-icon {
+  font-size: 18px;
+  color: var(--outline);
+}
+
+.alert-title {
+  color: var(--on-surface);
+  font-weight: 500;
+}
+
+.alert-badge {
+  color: var(--error);
+
+  &--action { color: var(--error); }
+  &--info { color: var(--secondary); }
+  &--warning { color: #a87213; }
+}
+
+.alert-subtitle {
+  color: var(--outline);
+  margin-top: 2px;
+}
